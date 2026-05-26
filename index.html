@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Combat Circuit</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="menu" class="menu-screen">
+        <div class="menu-copy">
+          <p class="eyebrow">Top-down combat racing</p>
+          <h1>Combat Circuit</h1>
+          <p>
+            Pilih track, rebut pickup senjata, hancurkan rival, dan jadilah mobil
+            pertama yang menyelesaikan 3 lap.
+          </p>
+        </div>
+
+        <div id="trackCards" class="track-grid" aria-label="Pilihan track"></div>
+
+        <div class="menu-actions">
+          <button id="startButton" class="primary-button" type="button">Mulai Balapan</button>
+          <div class="control-hint">
+            Desktop: Left/Right untuk belok, Space untuk menembak, Shift untuk ganti senjata.
+          </div>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="game-screen is-hidden" aria-label="Arena balapan">
+        <canvas id="gameCanvas"></canvas>
+
+        <div class="hud top-left">
+          <div class="driver-name" id="driverName">Raptor</div>
+          <div class="bar-row">
+            <span>HP</span>
+            <div class="bar"><i id="healthBar"></i></div>
+            <b id="healthText">100%</b>
+          </div>
+          <div class="bar-row shield-row" id="shieldRow">
+            <span>SHD</span>
+            <div class="bar shield"><i id="shieldBar"></i></div>
+            <b id="shieldText">50%</b>
+          </div>
+        </div>
+
+        <div class="hud top-center">
+          <div class="race-meta">
+            <span id="lapText">Lap 1/3</span>
+            <span id="positionText">Posisi 1/5</span>
+          </div>
+          <div class="weapon-pill">
+            <span id="weaponText">Machine Gun</span>
+            <b id="ammoText">Unlimited</b>
+          </div>
+        </div>
+
+        <div class="hud top-right minimap-panel">
+          <canvas id="minimap" width="180" height="120"></canvas>
+          <ol id="standingList" class="standing-list"></ol>
+        </div>
+
+        <div id="countdown" class="countdown">3</div>
+
+        <div id="finishOverlay" class="finish-overlay is-hidden">
+          <div class="finish-panel">
+            <p class="eyebrow">Race complete</p>
+            <h2 id="winnerText">Winner</h2>
+            <ol id="finalStanding"></ol>
+            <div class="finish-actions">
+              <button id="restartButton" type="button">Balapan Lagi</button>
+              <button id="backButton" type="button">Pilih Track</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-controls" aria-label="Kontrol mobile">
+          <div class="stick">
+            <button data-control="left" aria-label="Belok kiri">&#9664;</button>
+            <button data-control="right" aria-label="Belok kanan">&#9654;</button>
+          </div>
+          <div class="action-pad">
+            <button data-control="swap" aria-label="Ganti senjata">SHIFT</button>
+            <button data-control="fire" aria-label="Tembak">FIRE</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
